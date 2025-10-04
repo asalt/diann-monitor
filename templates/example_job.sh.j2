@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SAMPLE="{{ sample }}"
+THREADS={{ threads }}
+DATASET="{{ dataset }}"
+PROJECT="{{ project | default('unknown') }}"
+FASTA="{{ fasta | default('inputs/default.fasta') }}"
+LIBRARY="{{ library | default('libraries/default.speclib') }}"
+
+echo "[$(date --iso-8601=seconds)] Starting run for ${SAMPLE} (dataset=${DATASET}, project=${PROJECT})"
+
+# Replace the following command with the actual DIA-NN invocation required.
+echo "Running DIA-NN with ${THREADS} threads..."
+
+diann --threads ${THREADS} \
+  --fasta "${FASTA}" \
+  --lib "${LIBRARY}" \
+  --out "results/${SAMPLE}" \
+  "$@"
+
+echo "[$(date --iso-8601=seconds)] Completed run for ${SAMPLE}"

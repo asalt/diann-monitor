@@ -1,0 +1,7 @@
+[console_scripts]
+diann-log-plots = diann_monitor.diann_log_plots:main
+diann-monitor = diann_monitor.cli:main
+diann-report = diann_monitor.diann_report:main
+diann-xic = diann_monitor.diann_xic:main
+fragpipe-env = diann_monitor.cli:main
+psm-tools = diann_monitor.psm_tools:main

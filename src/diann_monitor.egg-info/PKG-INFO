@@ -1,0 +1,52 @@
+Metadata-Version: 2.4
+Name: diann-monitor
+Version: 0.1.0
+Summary: CLI tools for monitoring DIA-NN runs and summarising outputs
+Author: Alex
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: typer>=0.9
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: pandas>=1.5
+Requires-Dist: numpy>=1.23
+Requires-Dist: matplotlib>=3.6
+Requires-Dist: pyarrow>=10.0.0
+
+# diann-monitor
+
+Command line tools for synchronising DIA-NN workspaces, parsing log files, and building quick-turn summaries from report/XIC/PSM exports.
+
+## Installation
+
+```bash
+pip install diann-monitor
+```
+
+For local development use editable installs:
+
+```bash
+pip install --no-deps -e .
+```
+
+The project targets Python 3.9+.
+
+## Available commands
+
+- `diann-monitor`: manage rsync sync/pull cycles and execute FragPipe/DIA-NN commands on a remote host.
+- `diann-log-plots`: parse DIA-NN log files, stream JSON events, and render progress plots/CSV exports.
+- `diann-report`: summarise DIA-NN main report parquet exports.
+- `diann-xic`: summarise DIA-NN chromatogram parquet exports.
+- `psm-tools`: inspect FragPipe PSM exports, capture metadata, and generate targeted plots.
+- `fragpipe-env`: legacy alias for `diann-monitor`.
+
+Each CLI supports `--help` for usage details.
+
+## Project layout
+
+Source code lives under `src/diann_monitor/`, including the `diann` helpers shared by multiple CLIs. Logs and agent reflections stay in `logs/`.
+
+## Development notes
+
+- Update `pyproject.toml` when adding new dependencies or console entry points.
+- Keep Typer apps exportable via module execution (e.g. `python -m diann_monitor.diann_log_plots`).
+- Prefer appending to JSONL logs rather than rewriting them to preserve history.

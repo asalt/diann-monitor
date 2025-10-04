@@ -1,0 +1,18 @@
+[aliases.hs]
+fasta = "inputs/human.fasta"
+library = "libraries/human.speclib"
+
+[aliases.mm]
+fasta = "inputs/mouse.fasta"
+library = "libraries/mouse.speclib"
+
+[aliases.hsmm]
+fasta = "inputs/hsmm.fasta"
+library = "libraries/hsmm.speclib"
+
+[[scripts]]
+name = "example"
+template = "../templates/example_job.sh.j2"
+output = "scripts/example_job.sh"
+chmod = "755"
+context = { sample = "SampleA", threads = 12, dataset = "test" }
